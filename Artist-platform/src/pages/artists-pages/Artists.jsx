@@ -2,7 +2,7 @@ const Artists = () => {
   return (
     <>
       <h1>Hello welcome to the artist page </h1>
-      <div>Artists</div>
+      <div>Artists </div>
     </>
   );
 };
