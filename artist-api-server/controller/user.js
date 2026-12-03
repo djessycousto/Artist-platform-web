@@ -23,7 +23,7 @@ const singleUser = async (req, res) => {
       res.status(400).json({ message: "the requested user does not exist   " });
   }
 
-  res.status(200).json({ message: "users " });
+  res.status(200).json({ message: "single user " });
 };
 
 const updateUser = (req, res) => {
@@ -52,4 +52,11 @@ const deleteUser = async (req, res) => {
   res.status(200).json({ message: "users  deleted " });
 };
 
-module.exports = { showMe, getAllUser, userPicture, deleteUser, updateUser };
+module.exports = {
+  showMe,
+  getAllUser,
+  userPicture,
+  deleteUser,
+  updateUser,
+  singleUser,
+};
