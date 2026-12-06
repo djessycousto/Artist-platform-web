@@ -1,9 +1,9 @@
 // const multer = require("multer");
 // const upload = multer({ dest: "uploads/" });
 
-// const { user, artwork, exhibition } = require("../data");
 const mongoose = require("mongoose");
 const Artwork = require("../model/Artwork");
+const { BadRequestError } = require("../errors/errors");
 
 const createArtwork = async (req, res) => {
   const artwork = await Artwork.create(req.body); // no safe
@@ -20,6 +20,7 @@ const getAllArtwork = async (req, res) => {
         .status(401)
         .json({ message: "This artwork does not exist", artworks: {} });
       return;
+      // throw new BadRequestError("");
     }
 
     res.status(200).json({ message: "success", artworks });
@@ -29,13 +30,8 @@ const getAllArtwork = async (req, res) => {
 
   // res.status(200).json({ size: works.length, works });
   // res.status(200).json(data); // this gives array [{}]
-  // res.status(200).json({ artwork }); // this gives object {data}
+  // res.status(200).json({ artwork }); // this gives object {data:}
 };
-
-// const showArtwork = (req, res) => {
-//   console.log("show current");
-//   res.send("show current");
-// }; // not working
 
 const singleArtwork = async (req, res) => {
   const { id: artworkID } = req.params;
@@ -65,8 +61,6 @@ const singleArtwork = async (req, res) => {
 const updateArtwork = async (req, res) => {
   const { id: artworkID } = req.params;
 
-  console.log("ID:", artworkID);
-  console.log("BODY:", req.body);
   try {
     const artwork = await Artwork.findByIdAndUpdate(
       {
@@ -91,9 +85,6 @@ const updateArtwork = async (req, res) => {
 const ArtworkPicture = async (req, res) => {
   const artworkId = req.params.id;
   const image = req.file;
-
-  console.log("Artwork ID:", artworkId);
-  console.log("Uploaded image:", image);
 
   res.status(200).json({
     message: "Picture uploaded successfully",
