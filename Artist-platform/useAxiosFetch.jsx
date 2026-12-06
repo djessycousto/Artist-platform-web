@@ -16,10 +16,13 @@ const useAxiosFetch = (url) => {
 
       const response = await axios.get(url);
 
+      console.log(response, "fromAxios");
       const data = response.data;
 
       setData(data);
     } catch (error) {
+      console.log(error);
+
       setIsLoading(false);
       setAxiosError(error.message);
       //   console.log(error);

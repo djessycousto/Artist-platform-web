@@ -60,7 +60,7 @@ const Artworks = ({ data }) => {
         return <Artwork artworkList={artworkList} key={artworkList._id} />;
       })}
       {/* <Outlet /> */}
-      <p>AFTER OUTLET</p>
+      {/* <p>AFTER OUTLET</p> */}
     </section>
   );
 };
