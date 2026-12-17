@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+const upload = require("../../middleware/Multer_Midelware");
 
 // controller
 const {
@@ -13,7 +14,7 @@ const {
 
 router.route("/user").get(getAllUser);
 router.route("/user").post(getAllUser);
-router.route("/user/:picture").post(userPicture); // watch out
+router.route("/user/profile").post(upload.single("profile"), userPicture); // watch out
 
 // with id
 // router.route("/user/:showUser").get(showMe);

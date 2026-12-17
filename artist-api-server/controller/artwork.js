@@ -1,6 +1,5 @@
 // const multer = require("multer");
 // const upload = multer({ dest: "uploads/" });
-
 const mongoose = require("mongoose");
 const Artwork = require("../model/Artwork");
 const { BadRequestError } = require("../errors/errors");
@@ -83,7 +82,7 @@ const updateArtwork = async (req, res) => {
 };
 
 const ArtworkPicture = async (req, res) => {
-  const artworkId = req.params.id;
+  const artworkId = req.params.id; // req.user
   const image = req.file;
 
   res.status(200).json({

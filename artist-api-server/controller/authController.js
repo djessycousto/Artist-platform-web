@@ -1,4 +1,9 @@
 const User = require("../model/User");
+const {
+  CustomAPIError,
+  NotFoundError,
+  BadRequestError,
+} = require("../errors/errors");
 
 const register = async (req, res) => {
   try {
