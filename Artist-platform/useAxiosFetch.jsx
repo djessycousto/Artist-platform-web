@@ -16,6 +16,7 @@ const useAxiosFetch = (url) => {
 
       const response = await axios.get(url);
       const data = response.data;
+      console.log(data);
 
       setData(data);
     } catch (error) {

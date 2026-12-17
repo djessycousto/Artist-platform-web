@@ -28,6 +28,7 @@ const useFetchData = (url) => {
       }
 
       const result = await response.json();
+
       setData(result);
     } catch (error) {
       setFetchError(
