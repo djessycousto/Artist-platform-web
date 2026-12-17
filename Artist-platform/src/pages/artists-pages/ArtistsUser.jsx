@@ -1,21 +1,26 @@
 import { useAxiosFetch } from "../../../useAxiosFetch";
 import TitleHeaders from "../utils-componant/TitleHeaders";
 
-const artworkURL = `/api/artist-web/artwork`;
+// const artworkURL = `/api/artist-web/artwork`;
+const UserURL = `/api/artist-web/user`;
 
 const ArtistsUser = () => {
-  const { data, isLoading, axiosError } = useAxiosFetch(artworkURL);
+  const { data, isLoading, axiosError } = useAxiosFetch(UserURL);
+  //  try use fetch!!!!
 
-  const artists = data?.artworks ?? [];
-
-  if (isLoading) return <p>rolling</p>;
+  const artists = data?.users ?? [];
+  if (isLoading) return <p>rolling...</p>;
   if (axiosError) return <p>{{ axiosError }}</p>;
 
   return (
     <>
       <TitleHeaders />
       {artists.map((item) => {
-        return <p key={item._id}>{item.artist} </p>;
+        return (
+          <p key={item._id}>
+            {item.name} and users {item._id}, {" this user uses Axios "}
+          </p>
+        );
       })}
     </>
   );

@@ -15,8 +15,6 @@ const useAxiosFetch = (url) => {
       setAxiosError(null);
 
       const response = await axios.get(url);
-
-      console.log(response, "fromAxios");
       const data = response.data;
 
       setData(data);
