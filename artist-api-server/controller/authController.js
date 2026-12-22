@@ -1,4 +1,11 @@
 const User = require("../model/User");
+
+// imports
+const {
+  createJWT,
+  isTokenValid,
+  attachCookiesToResponse,
+} = require("../utils/jwt");
 const {
   CustomAPIError,
   NotFoundError,
@@ -10,7 +17,7 @@ const register = async (req, res) => {
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
-      return res.status(400).json("please fill the missing field");
+      // return res.status(400).json("please fill the missing field");
     }
 
     // check if email exist
@@ -21,11 +28,26 @@ const register = async (req, res) => {
       password,
     });
 
-    res.status(201).json({ user });
+    // create userToken
+
+    const tokenUser = await { name: user.name, userId: user._id };
+
+    // jwt
+
+    // const token = createJWT({ payload: tokenUser }); // goes inside attach cookies
+    // const token = jwt.sign(tokenUser, "jwtSecret", { expiresIn: "1d" });
+
+    // attached cookies to the response
+
+    attachCookiesToResponse({ res, user: tokenUser });
+
+    res.status(201).json({ user: tokenUser });
   } catch (error) {
     console.log(error);
   }
 };
+
+// login
 
 const login = async (req, res) => {
   const { email, password } = req.body;
@@ -41,16 +63,23 @@ const login = async (req, res) => {
     if (!user) {
       return res.status(400).json({ msg: "Credentials invalid" });
     }
+    console.log(user, "user");
 
     if (!password) {
       return res.status(400).json({ msg: "Credentials invalid" });
     }
 
-    if (!password === !user.password) {
+    if (password !== user.password) {
       return res.status(400).json({ msg: "Credentials invalid" });
     }
 
-    res.status(200).json({ msg: "loggedIn", user });
+    const tokenUser = { name: user.name, userId: user._id }; // need to add role
+
+    console.log(tokenUser);
+
+    attachCookiesToResponse({ res, user: tokenUser });
+
+    res.status(200).json({ msg: "loggedIn", user: tokenUser }); //why only id sent back
   } catch (error) {
     console.log(error, "login");
   }
@@ -59,7 +88,12 @@ const login = async (req, res) => {
 // verify Email
 
 const logout = (req, res) => {
-  res.send("logout");
+  res.cookie("token", "logout", {
+    httpOnly: true,
+    // expires: new Date(Date.now() + 5 * 1000),
+    expires: new Date(Date.now()),
+  });
+  res.status(200).json({ msg: "user logged out " });
 };
 
 module.exports = { register, login, logout };

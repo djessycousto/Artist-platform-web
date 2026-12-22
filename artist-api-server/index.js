@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const cors = require("cors");
 const multer = require("multer");
+const cookieParser = require("cookie-parser");
 // const upload = multer({ dest: "uploads/" });
 // const env = require("dotenv").config();
 
@@ -16,6 +17,7 @@ const {
 } = require("./errors/errors");
 
 app.use(express.json());
+app.use(cookieParser("secretJWT"));
 
 // middleWear
 const authRouter = require("./router/authRoutes");
