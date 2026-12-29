@@ -20,6 +20,8 @@ const register = async (req, res) => {
       // return res.status(400).json("please fill the missing field");
     }
 
+    // the password goes here
+
     // check if email exist
 
     const user = await User.create({
@@ -30,7 +32,11 @@ const register = async (req, res) => {
 
     // create userToken
 
-    const tokenUser = await { name: user.name, userId: user._id };
+    const tokenUser = await {
+      name: user.name,
+      userId: user._id,
+      password: user.password,
+    };
 
     // jwt
 
@@ -63,19 +69,24 @@ const login = async (req, res) => {
     if (!user) {
       return res.status(400).json({ msg: "Credentials invalid" });
     }
-    console.log(user, "user");
 
     if (!password) {
       return res.status(400).json({ msg: "Credentials invalid" });
     }
 
-    if (password !== user.password) {
+    // compare password
+
+    const isMatch = await user.comparePassword(password);
+
+    if (!isMatch) {
       return res.status(400).json({ msg: "Credentials invalid" });
     }
 
-    const tokenUser = { name: user.name, userId: user._id }; // need to add role
+    // if (password !== user.password) {
+    //   return res.status(400).json({ msg: "Credentials invalid" });
+    // }
 
-    console.log(tokenUser);
+    const tokenUser = { name: user.name, userId: user._id }; // need to add role
 
     attachCookiesToResponse({ res, user: tokenUser });
 
@@ -97,3 +108,8 @@ const logout = (req, res) => {
 };
 
 module.exports = { register, login, logout };
+
+// cleanup use throw error
+//email
+//find req.user
+//add safety rule in model
